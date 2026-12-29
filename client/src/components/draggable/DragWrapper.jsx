@@ -1,52 +1,41 @@
 import Draggable from 'react-draggable';
-import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { setYoutubePos } from '../../app/cardPositions/YoutubeCard';
+import React, { useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { setCardPosition } from '../../app/cardPositions/CardPositions';
 
+const DEFAULT_POSITION = { x: 0, y: 0 };
 let GLOBAL_Z = 50;
 
-export const DragWrapper = ({ children, defaultX, defaultY }) => {
-  const [isDragging, setIsDragging] = useState(false);
-  const [wire, wireshark] = useState(true)
-  const [latency, setLatency] = useState(true)
-  
-  const delay = useDispatch()
-  const nodeRef = React.useRef(null);
+export const DragWrapper = ({ children, id }) => {
   const dispatch = useDispatch();
-  const network = useDispatch()
-  
-  const setDelay = (data) => {
-     data.time(seconds, data.x)
-  }
+  const position = useSelector(
+    (state) => state.cardPositions[id] ?? DEFAULT_POSITION
+  );
+  const nodeRef = useRef(null);
+  const [zIndex, setZIndex] = useState(() => ++GLOBAL_Z);
 
-  const networkHandle = (networkData) => {
-    setDelay(1000)
-    dispatch(setNetwork(networkData.x, networkData.y))
-  }
-  const handleMouseDown = () => {
-    setIsDragging(true);
+  const handleStart = () => {
+    setZIndex(++GLOBAL_Z);
   };
 
-  const changePosition = (data) => {
-    dispatch(setYoutubePos(data.x, data.y));
+  const handleStop = (_, data) => {
+    dispatch(setCardPosition({ id, x: data.x, y: data.y }));
   };
 
   return (
-    <>
-      <Draggable
-        position={{ x: defaultX, y: defaultY }}
-        onMouseDown={handleMouseDown}
-        onStop={(_, data) => {
-          setIsDragging(false);
-          changePosition(data);
-        }}
-        onDrag={changePosition}
-        nodeRef={nodeRef}
+    <Draggable
+      bounds="body"
+      nodeRef={nodeRef}
+      position={position}
+      onStart={handleStart}
+      onStop={handleStop}
+    >
+      <div
+        ref={nodeRef}
+        style={{ position: 'relative', width: 'fit-content', zIndex }}
       >
-        <div ref={nodeRef} onMouseDown={handleMouseDown}>
-          {children}
-        </div>
-      </Draggable>
-    </>
+        {children}
+      </div>
+    </Draggable>
   );
 };

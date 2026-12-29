@@ -5,7 +5,6 @@ import { minimizeCard } from '../../app/activeCard/ActiveCard';
 import cardStyles from '../../../styles/componentsCSS/Card.module.css';
 
 const Spotify = ({ label }) => {
-  const nodeRef = React.useRef(null);
   const dispatch = useDispatch();
 
   const minimizeIcon = () => {

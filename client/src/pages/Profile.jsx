@@ -6,6 +6,7 @@ import Notes from '../components/profile/NotesContent';
 import Timer from '../components/profile/TimerContent';
 import Spotify from '../components/profile/SpotifyContent';
 import IconMenu from '../components/profile/IconMenu';
+import { DragWrapper } from '../components/draggable/DragWrapper';
 
 import { useSelector, useDispatch } from 'react-redux';
 import { removeCard, addCard } from '../app/activeCard/ActiveCard';
@@ -26,12 +27,12 @@ const Profile = ({ label }) => {
       </div>
       <div className={profileStyles.container}>
         {activeCards.labels.map((cardLabel) => (
-          <div key={cardLabel}>
-            {/* {cardLabel === 'Notes' && <Notes label={cardLabel} />} */}
+          <DragWrapper key={cardLabel} id={cardLabel}>
+            {cardLabel === 'Notes' && <Notes label={cardLabel} />}
             {cardLabel === 'YouTube' && <YouTube label={cardLabel} />}
-            {/* {cardLabel === 'Spotify' && <Spotify label={cardLabel} />}
-            {cardLabel === 'Timer' && <Timer label={cardLabel} />} */}
-          </div>
+            {cardLabel === 'Spotify' && <Spotify label={cardLabel} />}
+            {cardLabel === 'Timer' && <Timer label={cardLabel} />}
+          </DragWrapper>
         ))}
       </div>
     </>

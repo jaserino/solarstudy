@@ -1,10 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit';
 import cardsReducer from '../app/activeCard/ActiveCard';
-import youtubeReducer from '../app/cardPositions/YoutubeCard';
+import cardPositionsReducer from '../app/cardPositions/CardPositions';
 
 export const store = configureStore({
   reducer: {
     cards: cardsReducer,
-    youtube: youtubeReducer,
+    cardPositions: cardPositionsReducer,
   },
 });
